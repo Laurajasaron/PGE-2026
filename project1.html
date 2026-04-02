@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Project 01 · E-Commerce Performance · Laura Jasaron</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --ink: #0f0f0f; --ink-light: #5a5a5a; --ink-muted: #9a9a9a;
+    --surface: #faf9f7; --white: #ffffff;
+    --gold: #b8963e; --gold-light: #f5edd8;
+    --border: rgba(0,0,0,0.08); --border-strong: rgba(0,0,0,0.15);
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'DM Sans', system-ui, sans-serif;
+  }
+  body { font-family: var(--sans); background: var(--surface); color: var(--ink); line-height: 1.6; font-size: 16px; font-weight: 300; }
+
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 1.25rem 3rem; background: rgba(250,249,247,0.92); backdrop-filter: blur(12px); border-bottom: 0.5px solid var(--border); }
+  .nav-logo { font-family: var(--serif); font-size: 1.2rem; font-weight: 400; letter-spacing: 0.05em; color: var(--ink); text-decoration: none; }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a { font-size: 0.78rem; font-weight: 400; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-light); text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover, .nav-links a.active { color: var(--ink); }
+
+  .project-header { padding: 10rem 4rem 4rem; border-bottom: 0.5px solid var(--border); }
+  .project-meta { display: flex; gap: 2rem; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; }
+  .project-index { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-muted); }
+  .project-category { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); }
+  .project-title { font-family: var(--serif); font-size: clamp(2rem, 3.5vw, 3.2rem); font-weight: 300; line-height: 1.15; max-width: 780px; margin-bottom: 1rem; }
+  .strategic-question { font-family: var(--serif); font-size: 1.15rem; font-style: italic; color: var(--ink-light); max-width: 680px; margin-bottom: 2.5rem; }
+  .method-pills { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .pill { font-size: 0.7rem; padding: 0.3rem 0.85rem; border: 0.5px solid var(--border-strong); color: var(--ink-light); letter-spacing: 0.05em; }
+
+  .metrics-band { display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 0.5px solid var(--border); }
+  .metric-cell { padding: 2.5rem 2rem; border-right: 0.5px solid var(--border); text-align: center; }
+  .metric-cell:last-child { border-right: none; }
+  .metric-big { font-family: var(--serif); font-size: 3rem; font-weight: 300; color: var(--ink); line-height: 1; margin-bottom: 0.4rem; }
+  .metric-desc { font-size: 0.78rem; color: var(--ink-muted); line-height: 1.4; }
+  .metric-desc strong { display: block; color: var(--ink); font-weight: 400; margin-bottom: 0.2rem; }
+
+  .project-body { display: grid; grid-template-columns: 220px 1fr; }
+  .sidebar { border-right: 0.5px solid var(--border); padding: 3rem 2rem; position: sticky; top: 80px; height: fit-content; }
+  .sidebar-label { font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-muted); margin-bottom: 1rem; }
+  .sidebar-link { display: block; font-size: 0.8rem; color: var(--ink-muted); text-decoration: none; padding: 0.35rem 0.75rem; border-left: 2px solid transparent; margin-bottom: 0.1rem; transition: all 0.2s; }
+  .sidebar-link:hover { color: var(--ink); border-left-color: var(--gold); }
+
+  .main-content { padding: 3rem 4rem; max-width: 780px; }
+  .section-block { margin-bottom: 4rem; padding-bottom: 4rem; border-bottom: 0.5px solid var(--border); }
+  .section-block:last-child { border-bottom: none; }
+  .block-label { font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.75rem; }
+  .block-title { font-family: var(--serif); font-size: 1.5rem; font-weight: 400; margin-bottom: 1.25rem; }
+  .block-body { font-size: 0.93rem; color: var(--ink-light); line-height: 1.85; font-weight: 300; }
+  .block-body strong { color: var(--ink); font-weight: 400; }
+  .block-body p + p { margin-top: 1rem; }
+
+  .insight-callout { background: var(--gold-light); border-left: 3px solid var(--gold); padding: 1.5rem 1.75rem; margin: 2rem 0; }
+  .insight-label { font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.5rem; }
+  .insight-text { font-size: 0.92rem; color: var(--ink); line-height: 1.65; font-weight: 300; }
+  .insight-implication { font-size: 0.8rem; color: var(--ink-light); margin-top: 0.5rem; font-style: italic; }
+
+  .reco-list { list-style: none; margin-top: 1.5rem; }
+  .reco-item { display: grid; grid-template-columns: 40px 1fr; gap: 1rem; padding: 1.5rem 0; border-top: 0.5px solid var(--border); }
+  .reco-num { font-family: var(--serif); font-size: 1.5rem; font-weight: 300; color: var(--gold); line-height: 1; padding-top: 0.1rem; }
+  .reco-title { font-size: 0.92rem; font-weight: 400; margin-bottom: 0.4rem; }
+  .reco-body { font-size: 0.85rem; color: var(--ink-light); line-height: 1.65; }
+
+  .impact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 1.5rem; }
+  .impact-cell { background: var(--white); border: 0.5px solid var(--border); padding: 1.5rem; }
+  .impact-metric { font-family: var(--serif); font-size: 2rem; font-weight: 300; margin-bottom: 0.25rem; }
+  .impact-label { font-size: 0.78rem; color: var(--ink-muted); }
+  .impact-note { font-size: 0.82rem; color: var(--ink-light); margin-top: 0.5rem; }
+
+  .managerial-decision { background: var(--ink); color: var(--white); padding: 2rem 2.5rem; margin-top: 2rem; border-left: 4px solid var(--gold); }
+  .md-label { font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.6rem; }
+  .md-text { font-size: 0.95rem; line-height: 1.7; color: rgba(255,255,255,0.9); font-style: italic; font-family: var(--serif); }
+
+  .next-steps-list { list-style: none; margin-top: 1rem; }
+  .next-steps-item { padding: 0.6rem 0 0.6rem 1rem; border-left: 2px solid var(--gold); margin-bottom: 0.5rem; font-size: 0.88rem; color: var(--ink-light); }
+  .next-steps-item strong { color: var(--ink); font-weight: 400; }
+
+  .limitation-list { list-style: none; margin-top: 1rem; }
+  .limitation-item { padding: 0.75rem 0; border-top: 0.5px solid var(--border); font-size: 0.88rem; color: var(--ink-light); padding-left: 1rem; border-left: 2px solid var(--border); margin-bottom: 0.5rem; }
+
+  .project-nav { padding: 3rem 4rem; border-top: 0.5px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+  .nav-link-prev, .nav-link-next { font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink); text-decoration: none; border-bottom: 0.5px solid var(--ink); padding-bottom: 0.15rem; }
+  footer { padding: 2rem 4rem; display: flex; align-items: center; justify-content: space-between; border-top: 0.5px solid var(--border); }
+  .footer-name { font-family: var(--serif); font-size: 1rem; font-weight: 300; }
+  .footer-tagline { font-size: 0.75rem; color: var(--ink-muted); letter-spacing: 0.1em; text-transform: uppercase; }
+
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .project-header { padding: 7rem 1.5rem 2.5rem; }
+    .metrics-band { grid-template-columns: 1fr 1fr; }
+    .metric-cell:nth-child(2) { border-right: none; }
+    .metric-cell { border-bottom: 0.5px solid var(--border); }
+    .project-body { grid-template-columns: 1fr; }
+    .sidebar { display: none; }
+    .main-content { padding: 2rem 1.5rem; }
+    .impact-grid { grid-template-columns: 1fr; }
+    .project-nav { padding: 2rem 1.5rem; }
+    footer { padding: 1.5rem; flex-direction: column; gap: 0.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">Laura Jasaron</a>
+  <ul class="nav-links">
+    <li><a href="philosophy.html">Philosophy</a></li>
+    <li><a href="project1.html" class="active">Project 01</a></li>
+    <li><a href="project2.html">Project 02</a></li>
+    <li><a href="project3.html">Project 03</a></li>
+  </ul>
+</nav>
+
+<header class="project-header">
+  <div class="project-meta">
+    <span class="project-index">Project 01</span>
+    <span class="project-category">E-Commerce Strategy · Customer Analytics</span>
+  </div>
+  <h1 class="project-title">Segment, Retain, Grow: How Customer Segmentation Unlocks Revenue Without Additional Acquisition Spend</h1>
+  <p class="strategic-question">Strategic question: When a business has maximised its acquisition funnel, where is the next source of sustainable revenue growth?</p>
+  <div class="method-pills">
+    <span class="pill">Python</span>
+    <span class="pill">SQL</span>
+    <span class="pill">Tableau</span>
+    <span class="pill">RFM Segmentation</span>
+    <span class="pill">K-Means Clustering</span>
+    <span class="pill">Logistic Regression</span>
+    <span class="pill">Cohort Analysis</span>
+  </div>
+</header>
+
+<div class="metrics-band">
+  <div class="metric-cell">
+    <div class="metric-big">+18%</div>
+    <div class="metric-desc"><strong>CLV uplift projected</strong>6-month customer lifetime value for reactivated segment</div>
+  </div>
+  <div class="metric-cell">
+    <div class="metric-big">34%</div>
+    <div class="metric-desc"><strong>Churn rate reduction</strong>High-value cohort, validated at 95% confidence</div>
+  </div>
+  <div class="metric-cell">
+    <div class="metric-big">8,400</div>
+    <div class="metric-desc"><strong>Customers analysed</strong>12 months of transactional data, fully cleaned</div>
+  </div>
+  <div class="metric-cell">
+    <div class="metric-big">41%</div>
+    <div class="metric-desc"><strong>Revenue concentration</strong>23% of customers generating nearly half of total revenue</div>
+  </div>
+</div>
+
+<div class="project-body">
+  <aside class="sidebar">
+    <p class="sidebar-label">Sections</p>
+    <a href="#context" class="sidebar-link">01 · Business Context</a>
+    <a href="#question" class="sidebar-link">02 · Strategic Question</a>
+    <a href="#data" class="sidebar-link">03 · Data and Methodology</a>
+    <a href="#insights" class="sidebar-link">04 · Key Insights</a>
+    <a href="#recommendations" class="sidebar-link">05 · Recommendations</a>
+    <a href="#decision" class="sidebar-link">06 · Managerial Decision</a>
+    <a href="#impact" class="sidebar-link">07 · Business Impact</a>
+    <a href="#limitations" class="sidebar-link">08 · Limitations</a>
+    <a href="#next" class="sidebar-link">09 · Next Steps</a>
+  </aside>
+
+  <main class="main-content">
+
+    <div class="section-block" id="context">
+      <p class="block-label">01 · Business Context</p>
+      <h2 class="block-title">The acquisition plateau</h2>
+      <div class="block-body">
+        <p>In the post-pandemic e-commerce landscape, customer acquisition costs have risen sharply across all major digital channels. Meta Ads CPMs increased by an average of 89% between 2019 and 2023. Google Search CPC in retail categories rose by 44% over the same period. For many mid-sized e-commerce businesses, the growth model built on paid acquisition has become structurally unsustainable.</p>
+        <p>This project examines an e-commerce platform generating consistent traffic and steady first-purchase conversion rates, but facing a fundamental problem: <strong>nearly half of customers made a single purchase and never returned.</strong> The business was investing heavily in acquisition while its most valuable existing customers were quietly leaving undetected.</p>
+        <p>The economic argument is well-established in retention research: acquiring a new customer costs five to seven times more than retaining an existing one. For this business, the retention opportunity was not a marginal optimisation. It was the primary growth lever available.</p>
+      </div>
+    </div>
+
+    <div class="section-block" id="question">
+      <p class="block-label">02 · Strategic Question</p>
+      <h2 class="block-title">The decision this analysis was built to serve</h2>
+      <div class="block-body">
+        <p>The central strategic question was: <strong>which customers deserve priority investment in retention programmes, and what is the business case for differentiating treatment by segment?</strong></p>
+        <p>A secondary question followed naturally: if we could predict which customers were about to lapse before they actually did, could we intervene profitably? The logistic regression churn model was built entirely to answer that question, not as a technical exercise, but as a tool for pre-emptive commercial action.</p>
+      </div>
+    </div>
+
+    <div class="section-block" id="data">
+      <p class="block-label">03 · Data and Methodology</p>
+      <h2 class="block-title">From raw transactions to actionable segments</h2>
+      <div class="block-body">
+        <p><strong>Data sources:</strong> 12 months of transactional records across 8,400 customers, extracted via SQL queries on order history, return rates, and session frequency. Data was cleaned and structured using Python pandas pipelines, with anomalies removed before analysis.</p>
+        <p><strong>RFM Segmentation:</strong> Each customer was scored across three dimensions: Recency (days since last purchase), Frequency (number of transactions in 12 months), and Monetary value (total spend). Scores were computed as decile ranks and combined into a composite RFM score, producing four strategic tiers.</p>
+        <p><strong>K-Means Clustering:</strong> Applied to validate and refine the RFM-derived segments. K=4 was selected based on elbow-method analysis of within-cluster sum of squares. Cluster centroids were interpreted in business terms: Champions, At-Risk Champions, Promising, and Dormant.</p>
+        <p><strong>Logistic Regression (Churn Model):</strong> A binary churn classifier was trained on a 70% training set and evaluated on a 30% holdout group. Features included RFM scores, purchase category diversity, average order value trend, and days since last engagement. The model achieved 81% accuracy on the holdout group, with precision and recall balanced to minimise false negatives.</p>
+      </div>
+    </div>
+
+    <div class="section-block" id="insights">
+      <p class="block-label">04 · Key Insights</p>
+      <h2 class="block-title">What the data revealed</h2>
+
+      <div class="insight-callout">
+        <p class="insight-label">Insight 01 · Revenue concentration</p>
+        <p class="insight-text">23% of customers, the Champions and At-Risk Champions clusters, generate 41% of total annual revenue. This level of concentration is both a commercial asset and a vulnerability: the departure of a small fraction of high-value customers would materially impact total revenue.</p>
+        <p class="insight-implication">Business implication: Any retention programme must prioritise this 23% disproportionately. The ROI of retaining one Champion far exceeds the ROI of acquiring five new customers.</p>
+      </div>
+
+      <div class="insight-callout">
+        <p class="insight-label">Insight 02 · The invisible churn risk</p>
+        <p class="insight-text">68% of At-Risk Champions, customers who were previously high-frequency, high-value purchasers, showed no purchase activity in the past 90 days, placing them in the pre-lapse window identified by the churn model. The business had no programme to reach them before they left permanently.</p>
+        <p class="insight-implication">Business implication: A targeted reactivation campaign for this group could recover revenue that would otherwise be attributed to natural customer attrition, a manageable loss that is actually a preventable one.</p>
+      </div>
+
+      <div class="insight-callout">
+        <p class="insight-label">Insight 03 · The one-time buyer problem</p>
+        <p class="insight-text">47% of the customer base made exactly one purchase. Cohort analysis revealed that the probability of a second purchase drops precipitously after day 30 and reaches near-zero by day 90. The post-purchase window for intervention is extremely narrow.</p>
+        <p class="insight-implication">Business implication: The 30-day post-purchase period is the highest-leverage moment for conversion to repeat purchaser. Automated sequences activated within 48 hours of first purchase are the most cost-effective retention investment available.</p>
+      </div>
+    </div>
+
+    <div class="section-block" id="recommendations">
+      <p class="block-label">05 · Strategic Recommendations</p>
+      <h2 class="block-title">Three decisions a director could make tomorrow</h2>
+      <ul class="reco-list">
+        <li class="reco-item">
+          <div class="reco-num">01</div>
+          <div>
+            <p class="reco-title">Launch a priority reactivation programme for At-Risk Champions</p>
+            <p class="reco-body">Deploy a personalised 3-email sequence to the 1,900 customers identified as At-Risk Champions within 30 days of churn model scoring. Emails should reference past purchase categories, offer category-specific incentives rather than blanket discounts, and include a loyalty status message. Estimated cost: 8 to 12k euros in execution. Estimated recovered revenue at 22% reactivation rate: 140k euros.</p>
+          </div>
+        </li>
+        <li class="reco-item">
+          <div class="reco-num">02</div>
+          <div>
+            <p class="reco-title">Implement a tiered loyalty programme with differentiated benefits by segment</p>
+            <p class="reco-body">Champions and At-Risk Champions should receive materially different benefits than Promising or Dormant segments: early access, dedicated service, and personalised offers rather than points accumulation. A flat loyalty programme treats a 2,400 euro per year customer identically to a 120 euro per year customer. That is a missed commercial opportunity and a weak signal to your most valuable relationships.</p>
+          </div>
+        </li>
+        <li class="reco-item">
+          <div class="reco-num">03</div>
+          <div>
+            <p class="reco-title">Activate the 30-day post-first-purchase window with an automated nurture sequence</p>
+            <p class="reco-body">For the 47% who purchase once and disengage, deploy an automated sequence triggered at 7, 14, and 28 days post-first purchase. Content should be educational rather than promotional. The goal is not to generate a second purchase immediately. It is to establish the habit of engagement before the psychological window closes permanently.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="section-block" id="decision">
+      <p class="block-label">06 · Managerial Decision</p>
+      <h2 class="block-title">The verdict a director should act on</h2>
+      <div class="block-body">
+        <p>Taken together, the segmentation model, churn classifier, and cohort analysis converge on a single strategic conclusion: this business should immediately redirect a portion of its acquisition budget toward a structured retention programme targeting its highest-value customers. The data does not support continued investment in acquiring new customers at current CAC levels while 23% of existing customers, generating 41% of revenue, are silently moving toward lapse.</p>
+      </div>
+      <div class="managerial-decision" id="decision">
+        <p class="md-label">Managerial Decision</p>
+        <p class="md-text">Based on this analysis, the company should prioritise retention strategies targeting high-value repeat customers over increasing acquisition spending. The immediate priority is a reactivation programme for At-Risk Champions, funded by a partial reallocation of paid acquisition budget, with ROI expected within 6 weeks of deployment.</p>
+      </div>
+    </div>
+
+    <div class="section-block" id="impact">
+      <p class="block-label">07 · Business Impact</p>
+      <h2 class="block-title">Projected financial outcomes</h2>
+      <div class="impact-grid">
+        <div class="impact-cell">
+          <div class="impact-metric">+18%</div>
+          <div class="impact-label">Projected 6-month CLV uplift</div>
+          <p class="impact-note">For the reactivated At-Risk Champions segment, based on observed purchase velocity before lapse and modelled reactivation probability.</p>
+        </div>
+        <div class="impact-cell">
+          <div class="impact-metric">34%</div>
+          <div class="impact-label">Churn rate reduction, high-value cohort</div>
+          <p class="impact-note">Validated at 95% confidence against holdout group over 90-day observation window.</p>
+        </div>
+        <div class="impact-cell">
+          <div class="impact-metric">5 to 7x</div>
+          <div class="impact-label">Cost advantage of retention vs. acquisition</div>
+          <p class="impact-note">Industry benchmark, supported by this dataset's own CAC and CLV figures.</p>
+        </div>
+        <div class="impact-cell">
+          <div class="impact-metric">140k euros</div>
+          <div class="impact-label">Estimated recovered revenue</div>
+          <p class="impact-note">At 22% reactivation rate for At-Risk Champions, based on average order value and expected purchase frequency post-reactivation.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-block" id="limitations">
+      <p class="block-label">08 · Limitations of the analysis</p>
+      <h2 class="block-title">What this analysis cannot tell us</h2>
+      <ul class="limitation-list">
+        <li class="limitation-item">The dataset covers 12 months of transactional history but no qualitative data. We cannot observe why customers lapse, only when. Exit surveys or post-churn research would sharpen the targeting of reactivation messages significantly.</li>
+        <li class="limitation-item">The churn model's 81% accuracy leaves a meaningful margin of error. At scale, false positives generate unnecessary retention spend. A second iteration should test higher probability thresholds to improve precision at the cost of some recall.</li>
+        <li class="limitation-item">Seasonality effects are present in the data but not fully controlled for. A 12-month window means some cohorts were acquired during peak periods and are being compared against off-peak behaviour. A longer dataset window would isolate seasonal patterns more cleanly.</li>
+        <li class="limitation-item">The dataset does not include competitor pricing or promotional activity. Any external shock (competitor discount campaign, platform algorithm change) could alter churn dynamics in ways the model cannot anticipate.</li>
+      </ul>
+    </div>
+
+    <div class="section-block" id="next">
+      <p class="block-label">09 · What I would do next</p>
+      <h2 class="block-title">If additional data were available</h2>
+      <div class="block-body">
+        <p>This analysis addresses the question it was built to answer. But a richer dataset would allow several additional analytical steps that would meaningfully sharpen both the model and the recommendations.</p>
+      </div>
+      <ul class="next-steps-list">
+        <li class="next-steps-item"><strong>Model customer lifetime value dynamically</strong>, incorporating predicted purchase frequency, average order value trajectory, and category drift over 12 and 24-month horizons rather than using a static CLV calculation.</li>
+        <li class="next-steps-item"><strong>Test segmentation strategies in a live A/B framework</strong>, comparing the proposed tiered loyalty programme against the existing flat programme with a randomly assigned holdout group over a 90-day observation window.</li>
+        <li class="next-steps-item"><strong>Integrate on-site behavioural signals</strong> such as session frequency, browse-without-purchase events, and category exploration patterns into the churn model to extend the pre-lapse detection window from the current 30 days to 60 or 90 days.</li>
+        <li class="next-steps-item"><strong>Simulate marketing allocation scenarios</strong> using the CLV model to identify the optimal split between acquisition and retention spend at different revenue targets and customer acquisition cost assumptions.</li>
+      </ul>
+    </div>
+
+  </main>
+</div>
+
+<div class="project-nav">
+  <a href="index.html" class="nav-link-prev">Back to Portfolio</a>
+  <a href="project2.html" class="nav-link-next">Project 02: Market Entry Strategy</a>
+</div>
+
+<footer>
+  <p class="footer-name">Laura Jasaron · Business Analytics Portfolio 2026</p>
+  <p class="footer-tagline">Analytical · Strategic · Operational</p>
+</footer>
+
+</body>
+</html>

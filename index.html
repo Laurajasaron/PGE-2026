@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Laura Jasaron · Business Analytics Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --ink: #0f0f0f; --ink-light: #5a5a5a; --ink-muted: #9a9a9a;
+    --surface: #faf9f7; --white: #ffffff;
+    --gold: #b8963e; --gold-light: #f5edd8;
+    --border: rgba(0,0,0,0.08); --border-strong: rgba(0,0,0,0.15);
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'DM Sans', system-ui, sans-serif;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--sans); background: var(--surface); color: var(--ink); line-height: 1.6; font-size: 16px; font-weight: 300; }
+
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 1.25rem 3rem; background: rgba(250,249,247,0.92); backdrop-filter: blur(12px); border-bottom: 0.5px solid var(--border); }
+  .nav-logo { font-family: var(--serif); font-size: 1.2rem; font-weight: 400; letter-spacing: 0.05em; color: var(--ink); text-decoration: none; }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a { font-size: 0.78rem; font-weight: 400; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-light); text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover, .nav-links a.active { color: var(--ink); }
+
+  .hero { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; padding-top: 80px; }
+  .hero-left { display: flex; flex-direction: column; justify-content: center; padding: 5rem 3rem 5rem 4rem; border-right: 0.5px solid var(--border); }
+  .hero-eyebrow { font-size: 0.72rem; font-weight: 400; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.5rem; }
+  .hero-title { font-family: var(--serif); font-size: clamp(3.2rem, 5vw, 5rem); font-weight: 300; line-height: 1.08; color: var(--ink); margin-bottom: 1rem; }
+  .hero-title em { font-style: italic; color: var(--ink-light); }
+  .hero-subtitle { font-size: 1rem; color: var(--ink-light); font-weight: 300; line-height: 1.7; max-width: 420px; margin-bottom: 3rem; margin-top: 0.5rem; }
+  .hero-cta { display: flex; gap: 1rem; align-items: center; }
+  .btn-primary { display: inline-block; padding: 0.85rem 2rem; background: var(--ink); color: var(--white); font-family: var(--sans); font-size: 0.78rem; font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; transition: background 0.2s; }
+  .btn-primary:hover { background: #333; }
+  .btn-ghost { display: inline-block; padding: 0.85rem 2rem; border: 0.5px solid var(--border-strong); color: var(--ink); font-family: var(--sans); font-size: 0.78rem; font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; transition: all 0.2s; }
+  .btn-ghost:hover { background: var(--ink); color: var(--white); }
+
+  .hero-right { display: flex; flex-direction: column; justify-content: flex-end; padding: 3rem; }
+  .hero-stat-block { border-bottom: 0.5px solid var(--border); padding: 1.5rem 0; display: grid; grid-template-columns: auto 1fr; gap: 0 1.5rem; align-items: center; }
+  .hero-stat-block:first-child { border-top: 0.5px solid var(--border); }
+  .stat-number { font-family: var(--serif); font-size: 2.5rem; font-weight: 300; color: var(--ink); min-width: 90px; }
+  .stat-label { font-size: 0.82rem; color: var(--ink-light); font-weight: 300; line-height: 1.5; }
+  .stat-label strong { display: block; color: var(--ink); font-weight: 400; font-size: 0.9rem; margin-bottom: 0.2rem; }
+
+  .philosophy-band { background: var(--ink); color: var(--white); padding: 5rem 4rem; display: grid; grid-template-columns: 1fr 2fr; gap: 4rem; align-items: center; }
+  .philosophy-label { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.75rem; }
+  .philosophy-heading { font-family: var(--serif); font-size: 2.2rem; font-weight: 300; line-height: 1.2; }
+  .philosophy-body { font-size: 1.05rem; line-height: 1.85; color: rgba(255,255,255,0.75); font-weight: 300; }
+  .philosophy-body strong { color: var(--white); font-weight: 400; }
+  .philosophy-link { display: inline-block; margin-top: 1.5rem; font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); text-decoration: none; border-bottom: 0.5px solid var(--gold); padding-bottom: 0.2rem; }
+
+  .projects-section { padding: 6rem 4rem; }
+  .section-header { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 3.5rem; border-bottom: 0.5px solid var(--border); padding-bottom: 1.5rem; }
+  .section-label { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-muted); }
+  .section-title { font-family: var(--serif); font-size: 2rem; font-weight: 300; }
+
+  .project-row { display: grid; grid-template-columns: 80px 1fr auto; gap: 2rem; align-items: start; padding: 2.5rem 0; border-bottom: 0.5px solid var(--border); text-decoration: none; color: inherit; transition: background 0.15s; cursor: pointer; }
+  .project-row:hover { background: rgba(0,0,0,0.015); }
+  .project-number { font-family: var(--serif); font-size: 3rem; font-weight: 300; color: var(--border-strong); line-height: 1; padding-top: 0.2rem; }
+  .project-content { display: flex; flex-direction: column; gap: 0.5rem; }
+  .project-tag { font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); font-weight: 400; }
+  .project-title { font-family: var(--serif); font-size: 1.6rem; font-weight: 400; line-height: 1.2; }
+  .project-question { font-size: 0.9rem; color: var(--ink-light); font-style: italic; font-family: var(--serif); margin-top: 0.25rem; }
+  .project-methods { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
+  .method-pill { font-size: 0.7rem; padding: 0.25rem 0.75rem; border: 0.5px solid var(--border-strong); color: var(--ink-light); letter-spacing: 0.05em; }
+  .project-metrics { display: flex; flex-direction: column; gap: 0.5rem; align-items: flex-end; min-width: 160px; }
+  .metric-item { text-align: right; }
+  .metric-value { font-family: var(--serif); font-size: 1.8rem; font-weight: 300; color: var(--ink); line-height: 1; }
+  .metric-label { font-size: 0.68rem; color: var(--ink-muted); letter-spacing: 0.08em; text-transform: uppercase; }
+
+  .competency-section { background: var(--white); padding: 5rem 4rem; border-top: 0.5px solid var(--border); border-bottom: 0.5px solid var(--border); }
+  .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin-top: 3rem; }
+  .skill-block { padding: 2rem; border-right: 0.5px solid var(--border); border-bottom: 0.5px solid var(--border); }
+  .skill-block:nth-child(3n) { border-right: none; }
+  .skill-block:nth-child(n+4) { border-bottom: none; }
+  .skill-icon { width: 32px; height: 2px; background: var(--gold); margin-bottom: 1rem; }
+  .skill-name { font-size: 0.95rem; font-weight: 400; margin-bottom: 0.4rem; }
+  .skill-detail { font-size: 0.8rem; color: var(--ink-muted); line-height: 1.5; }
+
+  .exec-summary { padding: 3.5rem 4rem; background: var(--white); border-bottom: 0.5px solid var(--border); display: grid; grid-template-columns: 200px 1fr; gap: 4rem; align-items: start; }
+  .exec-label { font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.5rem; }
+  .exec-heading { font-family: var(--serif); font-size: 1.3rem; font-weight: 400; line-height: 1.3; }
+  .exec-body { font-size: 0.92rem; color: var(--ink-light); line-height: 1.8; }
+  .exec-body p + p { margin-top: 0.75rem; }
+  .exec-themes { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 1.25rem; }
+  .exec-theme { font-size: 0.72rem; padding: 0.3rem 0.9rem; border: 0.5px solid var(--gold); color: var(--gold); letter-spacing: 0.08em; }
+
+  .framework-visual { padding: 4rem; background: var(--surface); border-bottom: 0.5px solid var(--border); }
+  .framework-visual-label { font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-muted); margin-bottom: 2rem; }
+  .framework-steps-row { display: flex; align-items: center; gap: 0; }
+  .fw-step { flex: 1; padding: 1.5rem 1.25rem; background: var(--white); border: 0.5px solid var(--border); text-align: center; position: relative; }
+  .fw-step-num { font-family: var(--serif); font-size: 1.4rem; font-weight: 300; color: var(--gold); line-height: 1; margin-bottom: 0.4rem; }
+  .fw-step-label { font-size: 0.78rem; font-weight: 400; color: var(--ink); margin-bottom: 0.2rem; }
+  .fw-step-sub { font-size: 0.7rem; color: var(--ink-muted); line-height: 1.4; }
+  .fw-arrow { font-size: 0.9rem; color: var(--gold); padding: 0 0.5rem; flex-shrink: 0; }
+
+  .bio-section { padding: 4rem; border-top: 0.5px solid var(--border); border-bottom: 0.5px solid var(--border); display: grid; grid-template-columns: 200px 1fr; gap: 4rem; align-items: start; background: var(--white); }
+  .bio-label { font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.5rem; }
+  .bio-heading { font-family: var(--serif); font-size: 1.3rem; font-weight: 400; line-height: 1.3; }
+  .bio-body { font-size: 0.92rem; color: var(--ink-light); line-height: 1.8; }
+  .bio-body strong { color: var(--ink); font-weight: 400; }
+  .bio-body p + p { margin-top: 0.75rem; }
+
+  footer { padding: 3rem 4rem; display: flex; align-items: center; justify-content: space-between; border-top: 0.5px solid var(--border); }
+  .footer-name { font-family: var(--serif); font-size: 1.1rem; font-weight: 300; }
+  .footer-tagline { font-size: 0.78rem; color: var(--ink-muted); letter-spacing: 0.1em; text-transform: uppercase; }
+
+  @media (max-width: 900px) {
+    .exec-summary { grid-template-columns: 1fr; gap: 1rem; padding: 2rem 1.5rem; }
+    .bio-section { grid-template-columns: 1fr; gap: 1rem; padding: 2rem 1.5rem; }
+    .framework-visual { padding: 2rem 1.5rem; }
+    .framework-steps-row { flex-direction: column; gap: 0.5rem; }
+    .fw-arrow { transform: rotate(90deg); }
+    nav { padding: 1rem 1.5rem; }
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-left { padding: 3rem 1.5rem; border-right: none; border-bottom: 0.5px solid var(--border); }
+    .hero-right { padding: 2rem 1.5rem; }
+    .philosophy-band { grid-template-columns: 1fr; gap: 1.5rem; padding: 3rem 1.5rem; }
+    .projects-section, .competency-section { padding: 3rem 1.5rem; }
+    .project-row { grid-template-columns: 60px 1fr; }
+    .project-metrics { display: none; }
+    .skills-grid { grid-template-columns: 1fr 1fr; }
+    .skill-block:nth-child(2n) { border-right: none; }
+    .skill-block:nth-child(3n) { border-right: 0.5px solid var(--border); }
+    footer { flex-direction: column; gap: 0.5rem; padding: 2rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">Laura Jasaron</a>
+  <ul class="nav-links">
+    <li><a href="philosophy.html">Philosophy</a></li>
+    <li><a href="project1.html">Project 01</a></li>
+    <li><a href="project2.html">Project 02</a></li>
+    <li><a href="project3.html">Project 03</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-left">
+    <p class="hero-eyebrow">Business Analytics Portfolio · 2026</p>
+    <h1 class="hero-title">Data is only<br>as valuable as<br><em>the decision</em><br>it enables.</h1>
+    <p class="hero-subtitle">Three analytical projects. Each built around a real business question, a rigorous methodology, and concrete strategic recommendations. Structured the way a consultant thinks.</p>
+    <div class="hero-cta">
+      <a href="project1.html" class="btn-primary">View Projects</a>
+      <a href="philosophy.html" class="btn-ghost">My Approach</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-stat-block">
+      <div class="stat-number">+27%</div>
+      <div class="stat-label">
+        <strong>ROAS Improvement</strong>
+        Marketing budget reallocated via Markov attribution in Project 03
+      </div>
+    </div>
+    <div class="hero-stat-block">
+      <div class="stat-number">34%</div>
+      <div class="stat-label">
+        <strong>Churn Rate Reduction</strong>
+        High-value customer segment retained via RFM strategy in Project 01
+      </div>
+    </div>
+    <div class="hero-stat-block">
+      <div class="stat-number">14</div>
+      <div class="stat-label">
+        <strong>Indicators Modelled</strong>
+        Proprietary framework for France to Iceland market entry in Project 02
+      </div>
+    </div>
+    <div class="hero-stat-block">
+      <div class="stat-number">140k</div>
+      <div class="stat-label">
+        <strong>Sessions Analysed</strong>
+        Multi-channel attribution across 4 digital marketing channels in Project 03
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="exec-summary">
+  <div>
+    <p class="exec-label">Executive Summary</p>
+    <h2 class="exec-heading">What this portfolio is, and what it is not</h2>
+  </div>
+  <div class="exec-body">
+    <p>This portfolio presents three analytical projects, each designed to answer a specific strategic business question. The objective across all three is not to demonstrate technical fluency. It is to show how structured analysis can support better decisions in complex, uncertain business environments.</p>
+    <p>Each project follows the same consulting arc: frame the problem, select the appropriate method, extract the insight that matters, and deliver a recommendation a director could act on. The tools change across projects. The discipline does not.</p>
+    <div class="exec-themes">
+      <span class="exec-theme">Customer behaviour analysis</span>
+      <span class="exec-theme">Market opportunity evaluation</span>
+      <span class="exec-theme">Data-driven strategic decision-making</span>
+    </div>
+  </div>
+</section>
+
+
+  <div>
+    <p class="philosophy-label">Analytical Philosophy</p>
+    <h2 class="philosophy-heading">How I<br>approach<br>a problem</h2>
+  </div>
+  <div>
+    <p class="philosophy-body">
+      I believe that <strong>data without strategy is just noise.</strong> Every analysis I conduct begins not with a dataset, but with a decision: what does a business leader actually need to know, and what would they do differently if they knew it?<br><br>
+      This portfolio is not a collection of technical exercises. It is a record of <strong>structured thinking applied to real business problems</strong>, from customer retention to international expansion to marketing efficiency. Each project follows the same arc: frame the question rigorously, choose the right analytical method, extract the insight that matters, and translate it into a recommendation a director could act on tomorrow.
+    </p>
+    <a href="philosophy.html" class="philosophy-link">Read my full approach</a>
+  </div>
+</section>
+
+<section class="projects-section">
+  <div class="section-header">
+    <p class="section-label">Selected Work</p>
+    <h2 class="section-title">Three questions. Three frameworks. Three decisions.</h2>
+  </div>
+
+  <a href="project1.html" class="project-row">
+    <div class="project-number">01</div>
+    <div class="project-content">
+      <p class="project-tag">E-Commerce Strategy · Customer Analytics</p>
+      <h3 class="project-title">How do you grow revenue when acquisition is no longer the answer?</h3>
+      <p class="project-question">Segment, Retain, Grow: RFM Segmentation and Churn Prevention Strategy</p>
+      <div class="project-methods">
+        <span class="method-pill">RFM Segmentation</span>
+        <span class="method-pill">K-Means Clustering</span>
+        <span class="method-pill">Logistic Regression</span>
+        <span class="method-pill">Cohort Analysis</span>
+        <span class="method-pill">Tableau</span>
+      </div>
+    </div>
+    <div class="project-metrics">
+      <div class="metric-item">
+        <div class="metric-value">+18%</div>
+        <div class="metric-label">CLV uplift</div>
+      </div>
+      <div class="metric-item">
+        <div class="metric-value">34%</div>
+        <div class="metric-label">Churn reduction</div>
+      </div>
+    </div>
+  </a>
+
+  <a href="project2.html" class="project-row">
+    <div class="project-number">02</div>
+    <div class="project-content">
+      <p class="project-tag">International Strategy · Market Entry · Signature Project</p>
+      <h3 class="project-title">Should a French SME expand into Iceland, and if so, how?</h3>
+      <p class="project-question">Exporting to an Isolated Market: A 14-Indicator Comparative Framework</p>
+      <div class="project-methods">
+        <span class="method-pill">Macro Modelling</span>
+        <span class="method-pill">Risk-Return Matrix</span>
+        <span class="method-pill">Field Research</span>
+        <span class="method-pill">Power BI</span>
+        <span class="method-pill">Scoring Framework</span>
+      </div>
+    </div>
+    <div class="project-metrics">
+      <div class="metric-item">
+        <div class="metric-value">14</div>
+        <div class="metric-label">Indicators</div>
+      </div>
+      <div class="metric-item">
+        <div class="metric-value">3</div>
+        <div class="metric-label">Entry sectors</div>
+      </div>
+    </div>
+  </a>
+
+  <a href="project3.html" class="project-row">
+    <div class="project-number">03</div>
+    <div class="project-content">
+      <p class="project-tag">Digital Marketing · Attribution Modelling</p>
+      <h3 class="project-title">Which channel is really driving revenue, and is the budget going there?</h3>
+      <p class="project-question">Beyond Last-Click: Markov Attribution and Campaign Budget Optimisation</p>
+      <div class="project-methods">
+        <span class="method-pill">Markov Attribution</span>
+        <span class="method-pill">A/B Testing</span>
+        <span class="method-pill">Statistical Significance</span>
+        <span class="method-pill">Power BI</span>
+        <span class="method-pill">ROAS Modelling</span>
+      </div>
+    </div>
+    <div class="project-metrics">
+      <div class="metric-item">
+        <div class="metric-value">+27%</div>
+        <div class="metric-label">ROAS gain</div>
+      </div>
+      <div class="metric-item">
+        <div class="metric-value">+19%</div>
+        <div class="metric-label">Conversion lift</div>
+      </div>
+    </div>
+  </a>
+</section>
+
+<section class="competency-section">
+  <div class="section-header">
+    <p class="section-label">Competencies</p>
+    <h2 class="section-title">Skills in practice, not on paper.</h2>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-block">
+      <div class="skill-icon"></div>
+      <p class="skill-name">Python</p>
+      <p class="skill-detail">Pandas, scikit-learn, NumPy, used across all three projects for modelling and data transformation</p>
+    </div>
+    <div class="skill-block">
+      <div class="skill-icon"></div>
+      <p class="skill-name">SQL</p>
+      <p class="skill-detail">Joins, CTEs, aggregations, forming the core data extraction layer for all analytical pipelines</p>
+    </div>
+    <div class="skill-block">
+      <div class="skill-icon"></div>
+      <p class="skill-name">Power BI and Tableau</p>
+      <p class="skill-detail">Interactive dashboards built for non-technical stakeholders: decisions, not data dumps</p>
+    </div>
+    <div class="skill-block">
+      <div class="skill-icon"></div>
+      <p class="skill-name">Statistical Modelling</p>
+      <p class="skill-detail">Regression, clustering, A/B testing, significance testing, with every result validated before recommendation</p>
+    </div>
+    <div class="skill-block">
+      <div class="skill-icon"></div>
+      <p class="skill-name">Strategic Frameworks</p>
+      <p class="skill-detail">Market scoring, risk-return matrices, RFM segmentation, and attribution modelling</p>
+    </div>
+    <div class="skill-block">
+      <div class="skill-icon"></div>
+      <p class="skill-name">Field Research</p>
+      <p class="skill-detail">Qualitative market observation in Reykjavik, providing context that quantitative data alone cannot produce</p>
+    </div>
+  </div>
+</section>
+
+<section class="framework-visual">
+  <p class="framework-visual-label">Analytical Framework · Applied across all three projects</p>
+  <div class="framework-steps-row">
+    <div class="fw-step">
+      <div class="fw-step-num">01</div>
+      <p class="fw-step-label">Strategic question</p>
+      <p class="fw-step-sub">What decision does this analysis serve?</p>
+    </div>
+    <div class="fw-arrow">&#8594;</div>
+    <div class="fw-step">
+      <div class="fw-step-num">02</div>
+      <p class="fw-step-label">Data exploration</p>
+      <p class="fw-step-sub">Which data is relevant? What are its limits?</p>
+    </div>
+    <div class="fw-arrow">&#8594;</div>
+    <div class="fw-step">
+      <div class="fw-step-num">03</div>
+      <p class="fw-step-label">Structured analysis</p>
+      <p class="fw-step-sub">Apply the method that fits the problem</p>
+    </div>
+    <div class="fw-arrow">&#8594;</div>
+    <div class="fw-step">
+      <div class="fw-step-num">04</div>
+      <p class="fw-step-label">Insight</p>
+      <p class="fw-step-sub">What is surprising, actionable, consequential?</p>
+    </div>
+    <div class="fw-arrow">&#8594;</div>
+    <div class="fw-step">
+      <div class="fw-step-num">05</div>
+      <p class="fw-step-label">Decision</p>
+      <p class="fw-step-sub">A recommendation a director can act on tomorrow</p>
+    </div>
+  </div>
+</section>
+
+<section class="bio-section">
+  <div>
+    <p class="bio-label">What I want to become</p>
+    <h2 class="bio-heading">A direction, not just a profile</h2>
+  </div>
+  <div class="bio-body">
+    <p>My goal is to develop expertise in business analytics in order to support strategic decision-making in complex, data-rich environments. I am drawn to roles where the boundary between analysis and strategy is deliberately blurred: <strong>Business Analyst, Strategy Consultant, or Knowledge Manager</strong>, where data, organisational learning, and commercial judgement intersect.</p>
+    <p>A rigorous Master's programme represents the intellectual environment where that ambition can be built properly. I am not looking for a credential. I am looking for the frameworks, the peers, and the exposure to high-stakes business problems that will make the work in this portfolio look like a beginning, not a peak.</p>
+  </div>
+</section>
+
+
+  <p class="footer-name">Laura Jasaron · Business Analytics Portfolio 2026</p>
+  <p class="footer-tagline">Analytical · Strategic · Operational</p>
+</footer>
+
+</body>
+</html>

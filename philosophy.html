@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Analytical Philosophy · Laura Jasaron</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --ink: #0f0f0f; --ink-light: #5a5a5a; --ink-muted: #9a9a9a;
+    --surface: #faf9f7; --white: #ffffff;
+    --gold: #b8963e; --gold-light: #f5edd8;
+    --border: rgba(0,0,0,0.08); --border-strong: rgba(0,0,0,0.15);
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'DM Sans', system-ui, sans-serif;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--sans); background: var(--surface); color: var(--ink); line-height: 1.6; font-size: 16px; font-weight: 300; }
+
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 1.25rem 3rem; background: rgba(250,249,247,0.92); backdrop-filter: blur(12px); border-bottom: 0.5px solid var(--border); }
+  .nav-logo { font-family: var(--serif); font-size: 1.2rem; font-weight: 400; letter-spacing: 0.05em; color: var(--ink); text-decoration: none; }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a { font-size: 0.78rem; font-weight: 400; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-light); text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover, .nav-links a.active { color: var(--ink); }
+
+  .page-hero { padding: 12rem 4rem 5rem; max-width: 900px; }
+  .page-eyebrow { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.5rem; }
+  .page-title { font-family: var(--serif); font-size: clamp(2.5rem, 4vw, 4rem); font-weight: 300; line-height: 1.1; }
+
+  .philosophy-intro { font-family: var(--serif); font-size: 1.35rem; font-weight: 300; font-style: italic; color: var(--ink-light); line-height: 1.6; max-width: 700px; border-left: 2px solid var(--gold); padding-left: 2rem; margin: 3rem 4rem; }
+
+  .philosophy-body-section { padding: 0 4rem 5rem; display: grid; grid-template-columns: 280px 1fr; gap: 5rem; }
+  .philosophy-toc { position: sticky; top: 120px; height: fit-content; }
+  .toc-label { font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-muted); margin-bottom: 1rem; }
+  .toc-item { display: block; font-size: 0.82rem; color: var(--ink-muted); text-decoration: none; padding: 0.4rem 0.75rem; border-left: 2px solid transparent; transition: all 0.2s; }
+  .toc-item:hover { color: var(--ink); border-left-color: var(--gold); }
+
+  .philosophy-content { max-width: 620px; }
+  .principle-block { margin-bottom: 4rem; }
+  .principle-number { font-family: var(--serif); font-size: 4rem; font-weight: 300; color: var(--border-strong); line-height: 1; margin-bottom: 0.5rem; }
+  .principle-title { font-family: var(--serif); font-size: 1.6rem; font-weight: 400; margin-bottom: 1rem; }
+  .principle-body { font-size: 0.93rem; color: var(--ink-light); line-height: 1.85; font-weight: 300; }
+  .principle-body strong { color: var(--ink); font-weight: 400; }
+  .principle-body p + p { margin-top: 1rem; }
+
+  .framework-block { background: var(--ink); color: var(--white); padding: 3rem 4rem; }
+  .framework-label { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.5rem; }
+  .framework-title { font-family: var(--serif); font-size: 1.8rem; font-weight: 300; margin-bottom: 2.5rem; }
+  .framework-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; }
+  .framework-step { padding: 1.5rem; border-right: 0.5px solid rgba(255,255,255,0.1); }
+  .framework-step:last-child { border-right: none; }
+  .step-num { font-family: var(--serif); font-size: 2rem; font-weight: 300; color: var(--gold); margin-bottom: 0.5rem; }
+  .step-label { font-size: 0.85rem; font-weight: 400; color: var(--white); margin-bottom: 0.4rem; }
+  .step-desc { font-size: 0.78rem; color: rgba(255,255,255,0.55); line-height: 1.5; }
+
+  .conclusion-section { padding: 5rem 4rem; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; border-top: 0.5px solid var(--border); }
+  .conclusion-label { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-muted); margin-bottom: 1.5rem; }
+  .conclusion-quote { font-family: var(--serif); font-size: 1.5rem; font-weight: 300; line-height: 1.4; }
+  .conclusion-body { font-size: 0.9rem; color: var(--ink-light); line-height: 1.8; }
+
+  .nav-projects { padding: 3rem 4rem; border-top: 0.5px solid var(--border); display: flex; gap: 1.5rem; }
+  .btn-primary { display: inline-block; padding: 0.85rem 2rem; background: var(--ink); color: var(--white); font-family: var(--sans); font-size: 0.78rem; font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; }
+  .btn-ghost { display: inline-block; padding: 0.85rem 2rem; border: 0.5px solid var(--border-strong); color: var(--ink); font-family: var(--sans); font-size: 0.78rem; font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; }
+
+  footer { padding: 2rem 4rem; display: flex; align-items: center; justify-content: space-between; border-top: 0.5px solid var(--border); }
+  .footer-name { font-family: var(--serif); font-size: 1rem; font-weight: 300; }
+  .footer-tagline { font-size: 0.75rem; color: var(--ink-muted); letter-spacing: 0.1em; text-transform: uppercase; }
+
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .page-hero { padding: 8rem 1.5rem 3rem; }
+    .philosophy-intro { margin: 2rem 1.5rem; }
+    .philosophy-body-section { grid-template-columns: 1fr; gap: 2rem; padding: 0 1.5rem 3rem; }
+    .philosophy-toc { display: none; }
+    .framework-block { padding: 2rem 1.5rem; }
+    .framework-steps { grid-template-columns: 1fr 1fr; }
+    .framework-step { border-bottom: 0.5px solid rgba(255,255,255,0.1); }
+    .conclusion-section { grid-template-columns: 1fr; gap: 2rem; padding: 3rem 1.5rem; }
+    .nav-projects { padding: 2rem 1.5rem; flex-wrap: wrap; }
+    footer { padding: 1.5rem; flex-direction: column; gap: 0.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">Laura Jasaron</a>
+  <ul class="nav-links">
+    <li><a href="philosophy.html" class="active">Philosophy</a></li>
+    <li><a href="project1.html">Project 01</a></li>
+    <li><a href="project2.html">Project 02</a></li>
+    <li><a href="project3.html">Project 03</a></li>
+  </ul>
+</nav>
+
+<div class="page-hero">
+  <p class="page-eyebrow">Analytical Philosophy</p>
+  <h1 class="page-title">My approach to data,<br>strategy, and decisions</h1>
+</div>
+
+<blockquote class="philosophy-intro">
+  "Data is not valuable by itself. Its value lies entirely in its capacity to sharpen a decision, and a sharper decision begins with a better question."
+</blockquote>
+
+<div class="philosophy-body-section">
+  <aside class="philosophy-toc">
+    <p class="toc-label">On this page</p>
+    <a href="#start-with-question" class="toc-item">Start with the question</a>
+    <a href="#method-follows-problem" class="toc-item">Method follows problem</a>
+    <a href="#insight-vs-information" class="toc-item">Insight vs. information</a>
+    <a href="#think-like-director" class="toc-item">Think like a director</a>
+    <a href="#intellectual-humility" class="toc-item">Intellectual humility</a>
+  </aside>
+
+  <div class="philosophy-content">
+
+    <div class="principle-block" id="start-with-question">
+      <div class="principle-number">01</div>
+      <h2 class="principle-title">Always start with the question, never with the data</h2>
+      <div class="principle-body">
+        <p>The most common analytical mistake is opening a dataset before knowing what decision it needs to serve. I have made this mistake. I have spent hours building a beautifully structured analysis that no one needed.</p>
+        <p>The discipline I now apply to every project begins with a single question: <strong>what decision would change if this analysis produced a different result?</strong> If the answer is "none", the analysis is not worth doing. Every project in this portfolio passes that test.</p>
+      </div>
+    </div>
+
+    <div class="principle-block" id="method-follows-problem">
+      <div class="principle-number">02</div>
+      <h2 class="principle-title">Method follows problem, not the other way around</h2>
+      <div class="principle-body">
+        <p>There is a temptation, particularly early in an analytical career, to deploy the most sophisticated method available. I have resisted this. <strong>A Markov chain attribution model is only appropriate when last-click attribution is demonstrably failing</strong>, as it was in Project 03. RFM segmentation earns its place only when the business genuinely needs to differentiate customer treatment by value tier.</p>
+        <p>Choosing the right tool for a specific problem, and being able to explain why, is itself a form of strategic thinking. Complexity for its own sake is a signal of intellectual insecurity, not capability.</p>
+      </div>
+    </div>
+
+    <div class="principle-block" id="insight-vs-information">
+      <div class="principle-number">03</div>
+      <h2 class="principle-title">The difference between information and insight</h2>
+      <div class="principle-body">
+        <p>"23% of customers generate 41% of revenue" is information. <strong>"The 23% generating 41% of revenue have a 68% probability of churning in the next 90 days and the business has no programme to stop it"</strong> is an insight. The first is a fact. The second creates urgency and points toward a decision.</p>
+        <p>I train myself to ask, after every finding: so what? What does this mean for the business? What would a director do differently on Monday morning? If I cannot answer that, the finding is not ready to be presented.</p>
+      </div>
+    </div>
+
+    <div class="principle-block" id="think-like-director">
+      <div class="principle-number">04</div>
+      <h2 class="principle-title">Think like the director who will read the output</h2>
+      <div class="principle-body">
+        <p>Every visualisation, every recommendation, every slide I produce is designed for one reader: the person with the authority to act on it. That person does not want to understand my methodology. They want to understand <strong>what they should do, why, and with what level of confidence.</strong></p>
+        <p>This discipline shapes how I frame findings ("reallocate 22% of paid search budget toward content"), how I present uncertainty ("statistically significant at p&lt;0.05 on a holdout group"), and what I leave out: everything the director cannot use.</p>
+      </div>
+    </div>
+
+    <div class="principle-block" id="intellectual-humility">
+      <div class="principle-number">05</div>
+      <h2 class="principle-title">Intellectual humility is a competitive advantage</h2>
+      <div class="principle-body">
+        <p>The most dangerous analyst is one who is certain. Data is always incomplete, models are always approximations, and business contexts are always more complex than any dataset can capture. <strong>I document the limitations of every analysis I produce</strong>, not to undermine confidence in my findings, but to show that I understand where the analysis ends and judgement must begin.</p>
+        <p>The ability to say "this model suggests X, but here is what would need to be true for that to be wrong" is, in my view, among the most valuable things an analyst can offer a senior decision-maker.</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<section class="framework-block">
+  <p class="framework-label">The framework I apply to every project</p>
+  <h2 class="framework-title">From problem to recommendation in four steps</h2>
+  <div class="framework-steps">
+    <div class="framework-step">
+      <div class="step-num">01</div>
+      <p class="step-label">Frame the question</p>
+      <p class="step-desc">What decision does this analysis serve? What would change if the answer were different?</p>
+    </div>
+    <div class="framework-step">
+      <div class="step-num">02</div>
+      <p class="step-label">Select the method</p>
+      <p class="step-desc">Choose the analytical approach that fits the problem, not the most impressive one available.</p>
+    </div>
+    <div class="framework-step">
+      <div class="step-num">03</div>
+      <p class="step-label">Extract the insight</p>
+      <p class="step-desc">Find what is surprising, actionable, and consequential. Discard what is merely true.</p>
+    </div>
+    <div class="framework-step">
+      <div class="step-num">04</div>
+      <p class="step-label">Recommend with confidence</p>
+      <p class="step-desc">Three concrete actions. With projected impact. With acknowledged limitations.</p>
+    </div>
+  </div>
+</section>
+
+<section class="conclusion-section">
+  <div>
+    <p class="conclusion-label">What I have learned</p>
+    <p class="conclusion-quote">"The best analysts I have studied do not have more data than others. They have better questions."</p>
+  </div>
+  <div>
+    <p class="conclusion-body">
+      These three projects represent the beginning of an analytical practice I intend to build throughout my career. They are not demonstrations of technical fluency. They are demonstrations of how I think when confronted with a business problem that has no obvious solution.
+    </p>
+    <p class="conclusion-body" style="margin-top: 1rem;">
+      What connects them is not the tools or the methods. It is the same underlying commitment: to understand what is actually at stake for a business, to find the analysis that illuminates it most clearly, and to produce a recommendation that a decision-maker can trust.
+    </p>
+  </div>
+</section>
+
+<section style="padding: 5rem 4rem; border-top: 0.5px solid var(--border); background: var(--white);">
+  <div style="display: grid; grid-template-columns: 280px 1fr; gap: 5rem; align-items: start;">
+    <div>
+      <p class="conclusion-label">What these projects taught me</p>
+      <p class="conclusion-quote" style="margin-top: 0.75rem;">Three projects.<br>One conviction,<br>confirmed.</p>
+    </div>
+    <div>
+      <p style="font-size: 0.93rem; color: var(--ink-light); line-height: 1.85; font-weight: 300;">
+        Working on these projects reinforced a conviction I held loosely at the start and hold firmly now: <strong style="color: var(--ink); font-weight: 400;">data alone does not create value.</strong> Value emerges when analysis helps clarify decisions in uncertain environments, when a business leader can look at a model's output and say, with more confidence than they had before, "this is what we should do."
+      </p>
+      <p style="font-size: 0.93rem; color: var(--ink-light); line-height: 1.85; font-weight: 300; margin-top: 1rem;">
+        I also learned that the hardest analytical skill is not technical. It is knowing when to stop. Knowing which finding is the one that matters, which detail belongs in an appendix and which belongs in the executive summary, which limitation is worth disclosing and which is so minor that raising it would obscure rather than sharpen the picture.
+      </p>
+      <p style="font-size: 0.93rem; color: var(--ink-light); line-height: 1.85; font-weight: 300; margin-top: 1rem;">
+        These three projects are not finished work. They are practice at a discipline I intend to spend a career developing: the discipline of turning complexity into clarity, and clarity into action.
+      </p>
+    </div>
+  </div>
+</section>
+
+
+  <a href="project1.html" class="btn-primary">Start with Project 01</a>
+  <a href="index.html" class="btn-ghost">Back to Portfolio</a>
+</div>
+
+<footer>
+  <p class="footer-name">Laura Jasaron · Business Analytics Portfolio 2026</p>
+  <p class="footer-tagline">Analytical · Strategic · Operational</p>
+</footer>
+
+</body>
+</html>
